@@ -84,6 +84,20 @@
     return label(entry.date) + " · " + what + " no " + (sources[entry.source] ?? entry.source);
   }
 
+  function translationNote(meaning, translation) {
+    const note = document.createElement("details");
+    note.className = "translation-note";
+    const label = document.createElement("summary");
+    label.innerHTML = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="translation-show">Mostrar tradução</span><span class="translation-hide">Ocultar tradução</span>';
+    const definition = document.createElement("p");
+    definition.className = "translation-meaning";
+    definition.textContent = meaning;
+    const sentence = document.createElement("p");
+    sentence.textContent = translation;
+    note.append(label, definition, sentence);
+    return note;
+  }
+
   function row(word) {
     const [, meaning, example, translation] = entries.get(word);
     const item = log.words[word];
@@ -96,16 +110,14 @@
     title.textContent = word;
     const when = document.createElement("small");
     when.textContent = item ? label(item.lastSeen) : "";
-    summary.append(title, " · " + meaning, when);
+    summary.append(title, when);
     const info = document.createElement("p");
     info.textContent = details(word);
     const sample = document.createElement("p");
     sample.lang = "en";
     sample.className = "word-example";
     sample.textContent = example;
-    const translated = document.createElement("p");
-    translated.textContent = translation;
-    box.append(summary, info, sample, translated);
+    box.append(summary, info, sample, translationNote(meaning, translation));
     if (item?.history.length) {
       const list = document.createElement("ul");
       list.className = "word-history";
