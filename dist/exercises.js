@@ -236,7 +236,10 @@ const pronunciationTips = new Map([
     get("check").hidden = Boolean(question.choices);
     get("input").value = "";
     get("input").disabled = false;
-    get("feedback").textContent = question.translation || "";
+    get("feedback").textContent = "";
+    get("translation-note").open = false;
+    get("translation-note").hidden = !question.translation;
+    get("translation-hint").textContent = question.translation || "";
     get("next").hidden = true;
     const buttons = (question.choices ?? []).map((choice) => {
       const button = document.createElement("button");
@@ -288,6 +291,8 @@ const pronunciationTips = new Map([
       if (button.textContent === question.answers[0]) button.classList.add("correct");
     }
     if (!correct) selectedButton?.classList.add("incorrect");
+    get("translation-note").open = false;
+    get("translation-note").hidden = true;
     get("feedback").textContent = (correct ? "Acertou! +10 pontos." : "Resposta: " + question.answers[0] + ".")
       + (question.listening ? " Em inglês: “" + question.word + "”." : "") + "\n" + question.explanation;
     get("play").disabled = true;
