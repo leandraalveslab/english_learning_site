@@ -339,3 +339,14 @@ input:not([type=checkbox]),textarea{width:100%;min-width:0;padding:10px 12px;bor
 .word-history{padding-left:18px;font-size:14px}
 .word-row>:last-child{margin-bottom:14px}
 .words-empty{color:var(--apagado)}
+
+/* Optional translations, styled as small notebook annotations. */
+.translation-note{margin:8px 0 12px;color:var(--apagado);font-size:15px}
+.translation-note>summary{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;min-height:44px;padding:4px 8px;cursor:pointer;color:var(--caneta);font-weight:700;list-style:none;border-radius:8px}
+.translation-note>summary::-webkit-details-marker{display:none}
+.translation-note>summary:focus-visible{outline:2px solid var(--caneta);outline-offset:2px}
+.translation-note>summary svg{flex:none}
+.translation-note:not([open])>summary .translation-hide,.translation-note[open]>summary .translation-show{display:none}
+.translation-note>p{margin:4px 0 4px 12px;padding-left:12px;border-left:2px solid var(--margem);overflow-wrap:anywhere}
+.translation-note .translation-meaning{font-weight:700;color:var(--caneta)}
+.translation-note[hidden]{display:none}
